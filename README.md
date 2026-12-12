@@ -6,12 +6,12 @@ My personal site, styled as a component datasheet. Built with Astro and hosted o
 
 | I want to… | Do this |
 |---|---|
-| Preview the site | `npm run dev` → http://localhost:4321 |
+| Preview the site | Double-click **Start.cmd** (Windows) or run `./Start.sh` → opens http://localhost:4321 |
 | Post news, an event or an opinion | `npm run note -- "Title" business event`, edit the new file in `src/content/notes/`, set `draft: false` |
 | Get the LinkedIn version of a post | `npm run linkedin` (newest) or `npm run linkedin -- <file-name>` → copy `posts/linkedin/<file-name>.txt` |
 | Update my résumé | `src/data/business.ts` |
 | Add papers or books to the reading map | `src/data/library.ts` (`status`: read / toread / mine) |
-| Add photos | drop images into `src/assets/gallery/` (file name = caption) |
+| Add photos / GIFs | `public/images/hero/` (beside the headshot on Overview) or `public/images/gallery/` (Personal page). See `public/images/README.md` |
 | Music, Now, workbench, hobbies | `src/data/personal.ts` |
 | Philanthropy | `src/data/philanthropy.ts` |
 | Name, pitch, socials, disclaimer | `src/data/profile.ts` |
