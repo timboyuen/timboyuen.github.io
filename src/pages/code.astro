@@ -1,0 +1,80 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import NoteList from '../components/NoteList.astro';
+import { profile } from '../data/profile';
+import stats from '../data/generated/codestats.json';
+
+const nf = new Intl.NumberFormat('en');
+const repos = stats.repos;
+const totalAdded = repos.reduce((s, r) => s + r.linesAdded, 0);
+const totalMine = repos.reduce((s, r) => s + (r.mineAdded || 0), 0);
+const totalCommits = repos.reduce((s, r) => s + (r.myCommits || 0), 0);
+const contributors = repos.reduce((s, r) => s + r.contributors, 0);
+const priv = repos.filter((r) => r.private).length;
+const langs = Object.entries(stats.languages as Record<string, number>).sort((a, b) => b[1] - a[1]);
+const langTotal = langs.reduce((s, [, b]) => s + b, 0) || 1;
+const top = langs.slice(0, 6);
+const other = langs.slice(6).reduce((s, [, b]) => s + b, 0);
+const bars = [...top, ...(other ? [['Other', other] as [string, number]] : [])];
+const shades = ['#111418', '#3d444d', '#6b737d', '#9aa1a9', '#c3c8ce', '#dfe2e6', '#eef0f2'];
+const updated = new Date(stats.updated).toISOString().slice(0, 10);
+---
+<Sheet title="Code" description={`Code statistics across ${profile.name}'s repositories.`}>
+  <div class="band"><b>TY-2026</b><span>Section 4 · Code</span></div>
+  <h1>Code</h1>
+  <p class="sub">Measured from my GitHub repositories, public and private. Updated {updated}.{stats.sample && <strong class="todo"> Sample numbers until the GitHub token is connected.</strong>}</p>
+
+  <h2 class="sec"><span class="n">4.1</span>Absolute ratings</h2>
+  <table>
+    <thead><tr><th>Parameter</th><th class="n">Value</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Career production code</td><td class="n num">{profile.careerLocEstimate}</td><td class="cap">{profile.careerLocNote}</td></tr>
+      <tr><td>Repositories</td><td class="n num">{repos.length}</td><td class="cap">{priv} private · {repos.length - priv} public</td></tr>
+      <tr><td>Lines added (all contributors)</td><td class="n num">{nf.format(totalAdded)}</td><td class="cap">Sum of additions across repo history</td></tr>
+      <tr><td>Lines added by me</td><td class="n num">{nf.format(totalMine)}</td><td class="cap">From GitHub contributor stats</td></tr>
+      <tr><td>My commits</td><td class="n num">{nf.format(totalCommits)}</td><td></td></tr>
+      <tr><td>Contributors (sum across repos)</td><td class="n num">{contributors}</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec"><span class="n">4.2</span>Language distribution</h2>
+  <div class="bar" role="img" aria-label={bars.map(([l, b]) => `${l} ${((b / langTotal) * 100).toFixed(1)}%`).join(', ')}>
+    {bars.map(([l, b], i) => <span style={`flex:${b};background:${shades[i]}`} title={`${l} ${((b / langTotal) * 100).toFixed(1)}%`}></span>)}
+  </div>
+  <table class="langs">
+    <tbody>
+      {bars.map(([l, b], i) => <tr><td><i style={`background:${shades[i]}`}></i>{l}</td><td class="n num">{((b / langTotal) * 100).toFixed(1)}%</td></tr>)}
+    </tbody>
+  </table>
+  <p class="cap">By bytes of source, as reported by GitHub Linguist.</p>
+
+  <h2 class="sec"><span class="n">4.3</span>Repositories</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Repository</th><th>Main language</th><th class="n">Contributors</th><th class="n">Lines added</th><th class="n">By me</th><th class="n">Last push</th></tr></thead>
+      <tbody>
+        {repos.map((r) => (
+          <tr>
+            <td>{r.url ? <a href={r.url} target="_blank" rel="noopener"><strong>{r.name}</strong></a> : <strong>{r.name}</strong>} {r.private && <span class="pv">private</span>}{r.description && <><br /><span class="cap">{r.description}</span></>}</td>
+            <td>{r.primary ?? '-'}</td>
+            <td class="n num">{r.contributors}</td>
+            <td class="n num">{nf.format(r.linesAdded)}</td>
+            <td class="n num">{nf.format(r.mineAdded || 0)}</td>
+            <td class="n num">{r.pushed}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec"><span class="n">4.4</span>Code notices</h2>
+  <NoteList area="code" empty="No code notes yet." />
+</Sheet>
+
+<style>
+  .bar { display: flex; height: 22px; border: 1px solid var(--ink); margin-bottom: 10px; }
+  .bar span + span { border-left: 1px solid var(--paper); }
+  .langs { max-width: 420px; }
+  .langs i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 1px solid var(--ink); vertical-align: -1px; }
+  .pv { font: 11px var(--mono); border: 1px solid var(--ink-2); padding: 0 5px; color: var(--ink-2); margin-left: 4px; }
+</style>

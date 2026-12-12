@@ -1,0 +1,80 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import ReadingMap from '../components/ReadingMap.astro';
+import NoteList from '../components/NoteList.astro';
+import { profile } from '../data/profile';
+import { features, applications, experience } from '../data/business';
+import { library } from '../data/library';
+import digest from '../data/generated/digest.json';
+import stats from '../data/generated/codestats.json';
+
+const papersTracked = library.length;
+const repoCount = stats.repos.length;
+const latest = digest.items.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+const firstYear = 2003;
+---
+<Sheet>
+  <div class="band"><b>{profile.partNumber}</b><span>Rev. {profile.revision} · Status: Active, open to engagements</span></div>
+  <div class="cover">
+    <div>
+      <h1>{profile.title}</h1>
+      <p class="spec">{profile.specialty}</p>
+      <p class="sub">{profile.name} · {profile.location} · {profile.oneLine}</p>
+    </div>
+    <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="132" height="132" />
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2 class="sec"><span class="n">1.1</span>Features</h2>
+      <ul class="feat">{features.map((f) => <li>{f}</li>)}</ul>
+
+      <h2 class="sec"><span class="n">1.2</span>Applications</h2>
+      <ul class="feat">{applications.map((f) => <li>{f}</li>)}</ul>
+
+      <h2 class="sec"><span class="n">1.3</span>Key characteristics</h2>
+      <table>
+        <thead><tr><th>Parameter</th><th class="n">Typ.</th><th>Unit</th></tr></thead>
+        <tbody>
+          <tr><td>Production code shipped <span class="cap">(self-estimate)</span></td><td class="n">{profile.careerLocEstimate}</td><td>lines C/C++/C#</td></tr>
+          <tr><td>Operating range</td><td class="n">{firstYear}–{new Date().getFullYear()}</td><td>years</td></tr>
+          <tr><td>Roles</td><td class="n">{experience.length}</td><td>positions</td></tr>
+          <tr><td>Papers and books tracked</td><td class="n">{papersTracked}</td><td>works</td></tr>
+          <tr><td>Code repositories</td><td class="n">{repoCount}</td><td>repos{stats.sample && <span class="cap"> (sample)</span>}</td></tr>
+        </tbody>
+      </table>
+      <div class="actions">
+        <a class="btn" href="/contact/">Request engagement</a>
+        <a class="btn alt" href="/business/">Full datasheet</a>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="sec"><span class="n">1.4</span>Functional block diagram: reading map<a href="/research/">Research →</a></h2>
+      <ReadingMap width={620} height={460} />
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="n">1.5</span>Notices<a href="/notes/">All notes →</a></h2>
+  <NoteList limit={5} />
+
+  <h2 class="sec"><span class="n">1.6</span>Research digest: new this week<a href="/research/#digest">Full digest →</a></h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Topic</th><th>Paper</th></tr></thead>
+      <tbody>
+        {latest.map((i) => (
+          <tr><td class="num" style="white-space:nowrap">{i.date}</td><td style="white-space:nowrap">{i.topic}</td><td><a href={i.url} target="_blank" rel="noopener">{i.title}</a> <span class="cap">{i.source}</span></td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="cap" style="margin-top:8px">Auto-updated from arXiv and Nature. Listing a paper is not an endorsement.</p>
+</Sheet>
+
+<style>
+  .spec { font: 600 clamp(17px, 2vw, 21px)/1.3 var(--sans); font-variation-settings: "wdth" 85; color: var(--red-ink); margin: 0 0 10px; }
+  .cover { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .cover img { width: 132px; height: 132px; object-fit: cover; filter: grayscale(1) contrast(1.05); border: 1px solid var(--ink); margin-bottom: 28px; flex: none; }
+  @media (max-width: 640px) { .cover { flex-direction: column-reverse; align-items: flex-start; } .cover img { width: 96px; height: 96px; margin: 20px 0 0; } }
+</style>

@@ -1,0 +1,76 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import ReadingMap from '../components/ReadingMap.astro';
+import NoteList from '../components/NoteList.astro';
+import { library, topics, isSample } from '../data/library';
+import digest from '../data/generated/digest.json';
+
+const mine = library.filter((w) => w.status === 'mine');
+const topicLabel = Object.fromEntries(topics.map((t) => [t.id, t.label]));
+const groups = [
+  { key: 'read', label: 'Read' },
+  { key: 'toread', label: 'Reading queue' },
+] as const;
+const digestTopics = [...new Set(digest.items.map((i) => i.topic))];
+const updated = new Date(digest.updated).toISOString().slice(0, 10);
+---
+<Sheet title="Research" description="Reading map, papers, books and a live research digest on SLAM, 3D vision and edge AI.">
+  <div class="band"><b>TY-2026</b><span>Section 3 · Research</span></div>
+  <h1>Research</h1>
+  <p class="sub">What I'm reading, writing and tracking in visual SLAM, 3D vision, neural fields and edge AI.</p>
+
+  <h2 class="sec"><span class="n">3.1</span>Reading map</h2>
+  <ReadingMap width={1100} height={560} />
+
+  <h2 class="sec"><span class="n">3.2</span>My papers</h2>
+  <table>
+    <thead><tr><th>Title</th><th>Venue</th><th class="n">Year</th><th>Links</th></tr></thead>
+    <tbody>
+      {mine.map((w) => <tr><td><strong>{w.title}</strong>{w.authors && <><br /><span class="cap">{w.authors}</span></>}{w.note && <><br /><span class="cap">{w.note}</span></>}</td><td>{w.venue}</td><td class="n num">{w.year}</td><td style="white-space:nowrap">{w.url ? <a href={w.url} target="_blank" rel="noopener">Report</a> : 'In progress'}{w.slides && <> · <a href={w.slides} target="_blank" rel="noopener">Slides</a></>}</td></tr>)}
+    </tbody>
+  </table>
+
+  {groups.map((g, gi) => (
+    <>
+      <h2 class="sec"><span class="n">3.{gi + 3}</span>{g.label}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Title</th><th>Venue</th><th class="n">Year</th><th>Topics</th></tr></thead>
+          <tbody>
+            {library.filter((w) => w.status === g.key).map((w) => (
+              <tr>
+                <td>{w.url ? <a href={w.url} target="_blank" rel="noopener">{w.title}</a> : w.title}{w.type === 'book' && <span class="cap"> · book</span>}<br /><span class="cap">{w.authors}</span></td>
+                <td>{w.venue}</td><td class="n num">{w.year}</td><td class="cap">{w.topics.map((t) => topicLabel[t]).join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  ))}
+  {isSample && <p class="cap">Library entries are a starter sample of real papers; the full corpus will be imported.</p>}
+
+  <h2 class="sec" id="digest"><span class="n">3.5</span>Research digest<span class="cap" style="margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400">Updated {updated}</span></h2>
+  <p class="cap">New papers on my topics, pulled automatically from arXiv and Nature. A listing is not an endorsement or a claim that I've read it.</p>
+  {digestTopics.map((t) => (
+    <>
+      <h3 class="dt">{t}</h3>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            {digest.items.filter((i) => i.topic === t).map((i) => (
+              <tr><td class="num" style="white-space:nowrap;width:1%">{i.date}</td><td><a href={i.url} target="_blank" rel="noopener">{i.title}</a><br /><span class="cap">{i.authors}</span></td><td class="cap" style="width:1%">{i.source}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  ))}
+
+  <h2 class="sec"><span class="n">3.6</span>Research notices</h2>
+  <NoteList area="research" empty="No research notes yet. Add one with npm run note." />
+</Sheet>
+
+<style>
+  .dt { font-size: 19px; margin: 28px 0 8px; }
+</style>

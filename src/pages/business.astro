@@ -1,0 +1,75 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Pinout from '../components/Pinout.astro';
+import NoteList from '../components/NoteList.astro';
+import { profile } from '../data/profile';
+import { experience, education, projects, skills, languages, pins } from '../data/business';
+const revs = experience.map((r, i) => ({ ...r, rev: String.fromCharCode(65 + experience.length - 1 - i) }));
+const isTodo = (s: string) => s.includes('TODO');
+---
+<Sheet title="Business" description={`Experience, skills and projects of ${profile.name}, ${profile.title}.`}>
+  <div class="band"><b>{profile.partNumber}</b><span>Section 2 · Business datasheet</span></div>
+  <h1>Business</h1>
+  <p class="sub">Roles, capabilities and projects. Print this page for a résumé-format copy.</p>
+  <div class="actions no-print" style="margin-top:0">
+    <button class="btn" onclick="window.print()">Print / save as PDF</button>
+    <a class="btn alt" href="/contact/">Request engagement</a>
+  </div>
+
+  <h2 class="sec"><span class="n">2.1</span>Pin configuration</h2>
+  <Pinout left={pins.left} right={pins.right} part={profile.partNumber} />
+  <p class="cap">Left: platforms and hardware. Right: languages and libraries.</p>
+
+  <h2 class="sec"><span class="n">2.2</span>Revision history: experience</h2>
+  <div class="table-wrap">
+    <table class="revs">
+      <thead><tr><th>Rev.</th><th>Dates</th><th>Role</th><th>Changes</th></tr></thead>
+      <tbody>
+        {revs.map((r) => (
+          <tr>
+            <td class="num">{r.rev}</td>
+            <td class={`num nowrap${isTodo(r.dates) ? ' todo' : ''}`}>{r.dates}<br /><span class="cap">{r.location}</span></td>
+            <td><strong class={isTodo(r.title) ? 'todo' : ''}>{r.title}</strong><br />{r.url ? <a href={r.url} target="_blank" rel="noopener">{r.company}</a> : r.company}</td>
+            <td>
+              {r.summary && <p class="cap" style="margin-bottom:4px">{r.summary}</p>}
+              {r.points.length > 0 && <ul class="feat">{r.points.map((p) => <li class={isTodo(p) ? 'todo' : ''}>{p}</li>)}</ul>}
+              {r.tags && <ul class="tags">{r.tags.map((t) => <li>{t}</li>)}</ul>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec"><span class="n">2.3</span>Electrical characteristics: skills</h2>
+  <table>
+    <thead><tr><th>Group</th><th>Values</th></tr></thead>
+    <tbody>
+      {skills.map((s) => <tr><td style="white-space:nowrap"><strong>{s.group}</strong></td><td>{s.items.join(' · ')}</td></tr>)}
+      <tr><td><strong>Spoken languages</strong></td><td>{languages.join(' · ')}</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec"><span class="n">2.4</span>Application examples: selected projects</h2>
+  <table>
+    <thead><tr><th>Project</th><th>Team</th><th>Description</th></tr></thead>
+    <tbody>
+      {projects.map((p) => <tr><td><strong>{p.link ? <a href={p.link} target="_blank" rel="noopener">{p.title}</a> : p.title}</strong><ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul></td><td style="white-space:nowrap">{p.team}</td><td>{p.text}</td></tr>)}
+    </tbody>
+  </table>
+
+  <h2 class="sec"><span class="n">2.5</span>Qualification: education</h2>
+  <table>
+    <tbody>{education.map((e) => <tr><td><strong>{e.school}</strong></td><td>{e.degree}</td><td class="num">{e.dates}</td><td>{e.location}</td></tr>)}</tbody>
+  </table>
+
+  <h2 class="sec no-print"><span class="n">2.6</span>Business notices</h2>
+  <div class="no-print"><NoteList area="business" /></div>
+</Sheet>
+
+<style>
+  .revs td:first-child { width: 1%; font-weight: 500; color: var(--red-ink); }
+  .nowrap { white-space: nowrap; }
+  .revs ul.feat { margin: 0; }
+  .revs ul.feat li { margin-bottom: 3px; }
+</style>

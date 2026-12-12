@@ -1,0 +1,50 @@
+---
+// Chip pinout: skills as pins. Left pins = platforms/hardware, right pins = software/vision.
+interface Props { left: string[]; right: string[]; part: string }
+const { left, right, part } = Astro.props;
+const pins = Math.max(left.length, right.length);
+const pitch = 34, top = 40, bodyW = 220, pinL = 34, labelW = 190;
+const W = labelW * 2 + pinL * 2 + bodyW, H = top * 2 + pins * pitch;
+const bx = labelW + pinL;
+const total = left.length + right.length;
+---
+<figure class="pinout">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Pin configuration: ${[...left, ...right].join(', ')}`}>
+    <rect x={bx} y={top - 16} width={bodyW} height={pins * pitch + 12} class="body" />
+    <circle cx={bx + 18} cy={top} r="5" class="dot" />
+    <text x={bx + bodyW / 2} y={top + (pins * pitch) / 2 - 6} class="part" text-anchor="middle">{part}</text>
+    <text x={bx + bodyW / 2} y={top + (pins * pitch) / 2 + 14} class="pkg" text-anchor="middle">{`QFN-${total} · Top view`}</text>
+    {left.map((l, i) => {
+      const y = top + i * pitch + pitch / 2 - 6;
+      return (
+        <g>
+          <line x1={bx - pinL} y1={y} x2={bx} y2={y} class="pin" />
+          <text x={bx - pinL - 8} y={y + 4} text-anchor="end" class="lbl">{l}</text>
+          <text x={bx + 10} y={y + 4} class="no">{i + 1}</text>
+        </g>
+      );
+    })}
+    {right.map((r, i) => {
+      const y = top + i * pitch + pitch / 2 - 6;
+      return (
+        <g>
+          <line x1={bx + bodyW} y1={y} x2={bx + bodyW + pinL} y2={y} class="pin" />
+          <text x={bx + bodyW + pinL + 8} y={y + 4} class="lbl">{r}</text>
+          <text x={bx + bodyW - 10} y={y + 4} text-anchor="end" class="no">{total - i}</text>
+        </g>
+      );
+    })}
+  </svg>
+</figure>
+
+<style>
+  .pinout { margin: 0; }
+  svg { width: 100%; max-width: 820px; margin: 0 auto; height: auto; display: block; }
+  .body { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .dot { fill: var(--ink); }
+  .pin { stroke: var(--ink); stroke-width: 6; }
+  .lbl { font: 500 13px var(--mono); fill: var(--ink); }
+  .no { font: 11px var(--mono); fill: var(--muted); }
+  .part { font: 800 26px var(--sans); fill: var(--ink); }
+  .pkg { font: 12px var(--mono); fill: var(--muted); }
+</style>

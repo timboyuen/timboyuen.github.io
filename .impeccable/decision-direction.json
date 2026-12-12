@@ -1,0 +1,146 @@
+{
+  "title": "Pick a look for timboyuen.com",
+  "question": "Three looks for your site. Pick one, steer it with a comment, or ask for a fresh set.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Lab notebook",
+      "kicker": "THE ROLL",
+      "lineage": "bound engineering research notebooks: numbered grid pages, dated entries, taped-in photos and plots, signed and witnessed",
+      "thesis": "Your site as your research notebook: dated entries, taped-in photos and hand-plotted maps of what you've read.",
+      "palette": [
+        "#f4f1e8",
+        "#1d2a3a",
+        "#c9c3b2",
+        "#c2412d"
+      ],
+      "materials": [
+        "grid paper",
+        "ink drafting lines",
+        "taped-in photo prints",
+        "numbered page corners"
+      ],
+      "viewport": "An open notebook spread: left page has your name, the current entry (what you're building and researching now) and contact; right page has your knowledge graph plotted on the grid like a lab sketch, with papers you've read as solid ink dots, papers you've written circled in red, and books as squares. The news digest starts below as dated entries.",
+      "risk": "Can tip into craft-store kitsch with handwriting fonts. It must stay engineering-precise: drafted ink, no script type.",
+      "raised": [
+        {
+          "from": "broadcast-programming-teletext-service",
+          "raise": "Every page has a page number you can jump to (p.001 Home, p.010 Business, p.020 Research...), shown in the corner like a notebook index."
+        },
+        {
+          "from": "fashion-folded-worlds-sewing-pattern-envelope",
+          "raise": "Things you've committed to are drawn solid and things still in progress are dashed: read papers solid, to-read dashed, submitted papers solid red."
+        },
+        {
+          "from": "clouds-storms-auroras-iridescent-cloud-edge",
+          "raise": "Colour lives only in thin ink marks and the graph; the reading text stays plain black on paper."
+        },
+        {
+          "from": "brand-identity-canon-scher-street-typography",
+          "raise": "Each page opens with one large heading that is also its link, so there's exactly one loud thing per page."
+        }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Chip datasheet",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "semiconductor datasheets (TI, Qualcomm, NXP): cover page, pinout, electrical characteristics tables, revision history",
+      "thesis": "You, documented like a chip: a pinout of your skills, spec tables, and your career as the revision history.",
+      "palette": [
+        "#ffffff",
+        "#111418",
+        "#d7dbe0",
+        "#c8102e"
+      ],
+      "materials": [
+        "crisp print white",
+        "black rules",
+        "dense spec tables",
+        "red part-number band"
+      ],
+      "viewport": "A datasheet cover: part number TY-2026 in a red band, 'Timbo Yuen, Embedded & Spatial-AI Engineer', a features list on the left, and a chip pinout diagram on the right whose pins are your skills. The knowledge graph appears as the 'functional block diagram' below.",
+      "risk": "This is where most runs for an engineer land. Hardware people will love it, but it can read as a gimmick to non-engineers, and it's harder to fit hobbies and philanthropy into."
+    },
+    {
+      "id": "challenger-teletext-service",
+      "kind": "challenger",
+      "catalogId": "broadcast-programming-teletext-service",
+      "label": "Teletext",
+      "verdict": "declined",
+      "case": "Clients and recruiters don't see themselves in a 1980s TV service; the 40-column grid fights long research titles.",
+      "kept": "Addressable numbered pages."
+    },
+    {
+      "id": "challenger-font-specimen",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Type specimen",
+      "verdict": "declined",
+      "case": "It's about letterforms, not engineering or research.",
+      "kept": "Hierarchy by size contrast alone."
+    },
+    {
+      "id": "challenger-street-typography",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-scher-street-typography",
+      "label": "Street poster",
+      "verdict": "declined",
+      "case": "Too loud for clients doing due diligence; hides detail.",
+      "kept": "One loud heading per page that is also its door."
+    },
+    {
+      "id": "challenger-cabaret-bill",
+      "kind": "challenger",
+      "catalogId": "posters-covers-sleeves-weimar-cabaret-bill",
+      "label": "Cabaret bill",
+      "verdict": "declined",
+      "case": "Mood unrelated to the audience; no midtones fights dense data.",
+      "kept": "Finished items struck through (feeds the solid/dashed idea)."
+    },
+    {
+      "id": "challenger-cloud-edge",
+      "kind": "challenger",
+      "catalogId": "clouds-storms-auroras-iridescent-cloud-edge",
+      "label": "Cloud edge",
+      "verdict": "declined",
+      "case": "Beautiful, but says nothing about engineering.",
+      "kept": "Colour confined to hairlines; text stays achromatic."
+    },
+    {
+      "id": "challenger-pattern-envelope",
+      "kind": "challenger",
+      "catalogId": "fashion-folded-worlds-sewing-pattern-envelope",
+      "label": "Sewing pattern",
+      "verdict": "declined",
+      "case": "Closest system (numbered pieces, drafting lines) but the wrong world for clients.",
+      "kept": "Committed = solid line, alternatives = dashed."
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A clean modern developer portfolio, done really well.",
+    "palette": [
+      "#0b0d10",
+      "#e6e8eb",
+      "#4f8cff"
+    ],
+    "materials": [
+      "dark background",
+      "clean grid",
+      "subtle cards"
+    ],
+    "viewport": "Big name and one-line pitch, a graph banner behind it, then cards for latest papers, code stats and news.",
+    "risk": "Looks like thousands of other dev portfolios."
+  }
+}

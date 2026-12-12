@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import Sheet from '../../layouts/Sheet.astro';
+import { shortDisclaimer } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', (n) => !n.data.draft);
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+const d = note.data;
+const areaHref = { business: '/business/', research: '/research/', code: '/code/', personal: '/personal/', philanthropy: '/philanthropy/' }[d.area];
+---
+<Sheet title={d.title} description={d.summary} section="1">
+  <div class="band"><b>TY-2026</b><span>{d.kind.toUpperCase()} · {d.date.toISOString().slice(0, 10)}</span></div>
+  <article class="note">
+    <h1>{d.title}</h1>
+    <p class="sub">{d.summary}</p>
+    <div class="body"><Content /></div>
+    {d.link && <p><a class="btn alt" href={d.link} target="_blank" rel="noopener">Related link →</a></p>}
+    {d.hashtags.length > 0 && <ul class="tags">{d.hashtags.map((t) => <li>#{t}</li>)}</ul>}
+    <p class="cap disc">{shortDisclaimer}</p>
+    <p class="cap"><a href="/notes/">← All notes</a> · <a href={areaHref}>{d.area[0].toUpperCase() + d.area.slice(1)} section</a></p>
+  </article>
+</Sheet>
+
+<style>
+  .note { max-width: 70ch; }
+  .body { font-size: 17px; }
+  .body :global(ul) { padding-left: 20px; }
+  .body :global(li::marker) { color: var(--red); }
+  .disc { border-top: 1px solid var(--hair); padding-top: 10px; margin-top: 28px; }
+</style>

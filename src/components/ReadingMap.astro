@@ -1,0 +1,122 @@
+---
+// Reading map: topics are hubs, papers/books orbit the topics they belong to.
+// Layout is a small deterministic force simulation run at BUILD time: zero client JS.
+// Encoding: read = solid ink dot · to read = dashed ring · mine = red · book = square.
+import { library, topics, isSample } from '../data/library';
+
+interface Props { width?: number; height?: number; compact?: boolean; caption?: string }
+const { width = 640, height = 440, compact = false, caption } = Astro.props;
+
+type N = { id: string; x: number; y: number; vx: number; vy: number; kind: 'topic' | 'read' | 'toread' | 'mine'; type?: 'paper' | 'book'; label: string; url?: string; meta?: string; r: number };
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const nodes: N[] = [];
+const byId = new Map<string, N>();
+const usedTopics = topics.filter((t) => library.some((w) => (w.topics as readonly string[]).includes(t.id)));
+usedTopics.forEach((t, i) => {
+  const a = (i / usedTopics.length) * Math.PI * 2;
+  const n: N = { id: t.id, x: width / 2 + Math.cos(a) * width * 0.28, y: height / 2 + Math.sin(a) * height * 0.28, vx: 0, vy: 0, kind: 'topic', label: t.label, r: 6 };
+  nodes.push(n); byId.set(t.id, n);
+});
+const links: [N, N][] = [];
+library.forEach((w, i) => {
+  const hub = byId.get(w.topics[0])!;
+  const n: N = { id: `w${i}`, x: hub.x + (rnd() - 0.5) * 60, y: hub.y + (rnd() - 0.5) * 60, vx: 0, vy: 0, kind: w.status, type: w.type, label: w.title, url: w.url, meta: `${w.venue} ${w.year}${w.authors ? ' · ' + w.authors : ''}`, r: w.status === 'mine' ? 6.5 : 4.5 };
+  nodes.push(n);
+  w.topics.forEach((t) => links.push([n, byId.get(t)!]));
+});
+
+// Force simulation
+for (let it = 0; it < 400; it++) {
+  const alpha = 1 - it / 400;
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const a = nodes[i], b = nodes[j];
+    let dx = b.x - a.x, dy = b.y - a.y; const d2 = Math.max(dx * dx + dy * dy, 1);
+    const f = (a.kind === 'topic' && b.kind === 'topic' ? 5200 : 900) / d2 * alpha;
+    const d = Math.sqrt(d2); dx /= d; dy /= d;
+    a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+  }
+  for (const [a, b] of links) {
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+    const f = (d - 62) * 0.04 * alpha;
+    a.vx += (dx / d) * f; a.vy += (dy / d) * f; b.vx -= (dx / d) * f * 0.3; b.vy -= (dy / d) * f * 0.3;
+  }
+  for (const n of nodes) {
+    n.vx += (width / 2 - n.x) * 0.004 * alpha; n.vy += (height / 2 - n.y) * 0.006 * alpha;
+    n.x += n.vx; n.y += n.vy; n.vx *= 0.6; n.vy *= 0.6;
+    n.x = Math.min(width - 16, Math.max(16, n.x)); n.y = Math.min(height - 16, Math.max(16, n.y));
+  }
+}
+// Fit the finished layout to the frame (room on the right for topic labels).
+{
+  const pad = { l: 18, r: 120, t: 18, b: 18 };
+  const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  for (const n of nodes) {
+    n.x = pad.l + ((n.x - x0) / (x1 - x0 || 1)) * (width - pad.l - pad.r);
+    n.y = pad.t + ((n.y - y0) / (y1 - y0 || 1)) * (height - pad.t - pad.b);
+  }
+}
+const f1 = (v: number) => v.toFixed(1);
+const counts = {
+  read: library.filter((w) => w.status === 'read').length,
+  toread: library.filter((w) => w.status === 'toread').length,
+  mine: library.filter((w) => w.status === 'mine').length,
+  books: library.filter((w) => w.type === 'book').length,
+};
+---
+<figure class="map">
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Reading map: ${library.length} works across ${usedTopics.length} topics. A list version follows.`}>
+    <g class="edges">
+      {links.map(([a, b]) => <line x1={f1(a.x)} y1={f1(a.y)} x2={f1(b.x)} y2={f1(b.y)} />)}
+    </g>
+    <g class="works">
+      {nodes.filter((n) => n.kind !== 'topic').map((n) => {
+        const shape = n.type === 'book'
+          ? <rect x={f1(n.x - n.r)} y={f1(n.y - n.r)} width={n.r * 2} height={n.r * 2} class={n.kind} />
+          : <circle cx={f1(n.x)} cy={f1(n.y)} r={n.r} class={n.kind} />;
+        const tip = <title>{`${n.label}\n${n.meta}\n${n.kind === 'toread' ? 'To read' : n.kind === 'mine' ? 'My paper' : 'Read'}`}</title>;
+        return n.url ? <a href={n.url} target="_blank" rel="noopener">{tip}{shape}</a> : <g>{tip}{shape}</g>;
+      })}
+    </g>
+    <g class="topics">
+      {nodes.filter((n) => n.kind === 'topic').map((n) => (
+        <g>
+          <circle cx={f1(n.x)} cy={f1(n.y)} r="6" />
+          <text x={f1(n.x + 10)} y={f1(n.y + 4)} paint-order="stroke">{n.label}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+  <figcaption>
+    <span class="legend">
+      <span><i class="k read"></i>Read <b class="num">{counts.read}</b></span>
+      <span><i class="k toread"></i>To read <b class="num">{counts.toread}</b></span>
+      <span><i class="k mine"></i>My papers <b class="num">{counts.mine}</b></span>
+      <span><i class="k book"></i>Books <b class="num">{counts.books}</b></span>
+    </span>
+    {!compact && <span class="cap">{caption ?? 'Hover a mark for the title; click to open the paper.'}{isSample && ' Sample library, to be replaced with the real corpus.'}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .map { margin: 0; }
+  svg { width: 100%; height: auto; display: block; }
+  .edges line { stroke: var(--ink); stroke-width: .6; stroke-opacity: .35; }
+  circle.read, rect.read { fill: var(--ink); }
+  circle.toread, rect.toread { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 2 2; }
+  circle.mine, rect.mine { fill: var(--red); }
+  rect.read { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+  .works a:hover circle, .works a:hover rect, .works a:focus-visible circle { stroke: var(--red); stroke-width: 2.4; }
+  .topics circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .topics text { font: 600 12px var(--sans); fill: var(--ink); stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; border-top: 1px solid var(--hair); padding-top: 8px; margin-top: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+  .legend b { font-weight: 500; margin-left: 2px; }
+  .k { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .k.read { background: var(--ink); }
+  .k.toread { border: 1.3px dashed var(--ink); }
+  .k.mine { background: var(--red); }
+  .k.book { border: 1.6px solid var(--ink); border-radius: 0; }
+</style>

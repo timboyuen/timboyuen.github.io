@@ -1,0 +1,25 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import NoteList from '../components/NoteList.astro';
+import { intro, causes } from '../data/philanthropy';
+const isTodo = (s: string) => s.includes('TODO');
+---
+<Sheet title="Philanthropy" description="Causes and communities Timbo Yuen supports.">
+  <div class="band"><b>TY-2026</b><span>Section 6 · Philanthropy</span></div>
+  <h1>Philanthropy</h1>
+  <p class={`sub${isTodo(intro) ? ' todo' : ''}`}>{intro}</p>
+
+  <h2 class="sec"><span class="n">6.1</span>Causes and roles</h2>
+  <table>
+    <thead><tr><th>Organization</th><th>Role</th><th>Dates</th><th>Contribution</th></tr></thead>
+    <tbody>
+      {causes.map((c) => (
+        <tr class={isTodo(c.org) ? 'todo' : ''}><td><strong>{c.link ? <a href={c.link} target="_blank" rel="noopener">{c.org}</a> : c.org}</strong></td><td>{c.role}</td><td class="num">{c.dates}</td><td>{c.text}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="cap">Listing an organization describes my personal involvement only; it is not an endorsement by that organization.</p>
+
+  <h2 class="sec"><span class="n">6.2</span>Philanthropy notices</h2>
+  <NoteList area="philanthropy" empty="No philanthropy notes yet." />
+</Sheet>

@@ -1,0 +1,347 @@
+{
+  "updated": "2026-12-12T04:35:58.016Z",
+  "items": [
+    {
+      "topic": "Visual SLAM",
+      "source": "arXiv",
+      "title": "Quantised GBP: Information Theoretic Compression For Multi-Robot Communication",
+      "authors": "Tom Yates, Yuzhou Cheng, Pedro A. M. Mediano, Andrew J. Davison",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.17096v1",
+      "summary": "Gaussian Belief Propagation (GBP) is an increasingly popular distributed factor graph optimiser for robot SLAM systems that proceeds via message-passing, but high correlation between successive messages results in significant communication redundancy. We propose an online quantis"
+    },
+    {
+      "topic": "Visual SLAM",
+      "source": "arXiv",
+      "title": "SCALE: Correcting Scale Drift with Contamination-Agnostic Loop Closure in Geometric Foundation-Model SLAM",
+      "authors": "Chungjae Choe, Jungho Lee, Seokjun Lee, NakMyoung Sung et al.",
+      "date": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.14392v1",
+      "summary": "We address scale drift, a principal trajectory error in simultaneous localization and mapping (SLAM) systems built on a geometric foundation model (GFM). Such systems reconstruct a video in a fixed number of frames (a chunk) and align consecutive chunks with a similarity (Sim(3))"
+    },
+    {
+      "topic": "Visual SLAM",
+      "source": "arXiv",
+      "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+      "authors": "Zetian Song, Yijin Wang, Qize Yu, Yue Chen et al.",
+      "date": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.14377v1",
+      "summary": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-f"
+    },
+    {
+      "topic": "Visual SLAM",
+      "source": "arXiv",
+      "title": "Tartan*: Scaling Multimodal Perception with 100h of Radar, Thermal, and Event Data",
+      "authors": "Jui-Te Huang, Parv Maheshwari, Tianshu Huang, Jihwan Kim et al.",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.14077v1",
+      "summary": "Foundation models trained at scale on large datasets have revolutionized computer vision and perception. While this progress has centered on widely studied sensors such as cameras and lidar, underexplored modalities such as mmWave radar, thermal cameras, and event cameras stand t"
+    },
+    {
+      "topic": "Visual SLAM",
+      "source": "arXiv",
+      "title": "C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots",
+      "authors": "Sumin Hu, Yukang Cao, Rahul Moorthy Mahesh, Volkan Isler",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.13812v1",
+      "summary": "Imagine a mobile robot equipped with a camera is given a single image and must drive to the pose implicitly specified by the image. As the robot moves, the scene in the image can go out of sight, and non-holonomic motion constraints make this problem hard for classical visual ser"
+    },
+    {
+      "topic": "Visual SLAM",
+      "source": "arXiv",
+      "title": "AERIS-SLAM: Active-Emitter Robust Infrared Structural SLAM for Extreme Low-Light Scenes",
+      "authors": "Nathan Shankar, Hujun Yin, Pawel Ladosz",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.13533v1",
+      "summary": "Active infrared (IR) stereo cameras provide intensity and depth even when lights are absent, making them an alternative for robots in low-light and unlit environments. Their projector, however, also projects a dense dot pattern onto every IR frame. Because a dot's image position "
+    },
+    {
+      "topic": "Visual SLAM",
+      "source": "arXiv",
+      "title": "Journey Dataset: Connecting Scenes and Motion Along a 400km Walk",
+      "authors": "Nedko Savov, Sombit Dey, Lorenzo Venturoli, Danda Pani Paudel et al.",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.12714v1",
+      "summary": "Understanding and modeling the real world from the perspective of a moving observer is a key aspect of spatial intelligence. These capabilities enable intelligent systems to locate themselves, navigate their surroundings, and predict the consequences of actions. Three dataset pro"
+    },
+    {
+      "topic": "Visual SLAM",
+      "source": "arXiv",
+      "title": "The Lunar Underground eXplorer (LUX) Mission Concept",
+      "authors": "Gilly Elor, William C. Stone, Nathan Bramall, Brent C. Christner",
+      "date": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.11968v1",
+      "summary": "Lunar and Martian lava tubes represent some of the most scientifically compelling yet uncharted frontiers in the inner solar system. The protected subsurface environments of lunar caves are expected to provide shielding from radiation, impacts, and extreme thermal fluctuations, p"
+    },
+    {
+      "topic": "Gaussian splatting & neural fields",
+      "source": "arXiv",
+      "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
+      "authors": "Honggyu An, Mungyeom Kim, Minkyeong Jeon, Jisang Han et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.17335v1",
+      "summary": "Streaming feed-forward 3D Gaussian Splatting (3DGS) processes a stream of input images, enabling scalable reconstruction of long sequences and scene updates as new observations arrive. However, existing methods predict pixel-aligned Gaussians and therefore generate redundant Gaus"
+    },
+    {
+      "topic": "Gaussian splatting & neural fields",
+      "source": "arXiv",
+      "title": "Unlocking 3D in Video DiTs: Camera Adapters with SfM Supervision",
+      "authors": "Ahmed Bourouis, Savas Ozkan, Alaa Eddine Mazouz, Andrea Maracani et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16999v1",
+      "summary": "Video diffusion transformers (DiTs), trained on large-scale video data, have been shown to encode rich 3D spatial priors. We show that this latent understanding can be made explicit for novel view synthesis through two lightweight interventions: (1) parallel camera attention adap"
+    },
+    {
+      "topic": "Gaussian splatting & neural fields",
+      "source": "arXiv",
+      "title": "MoG: Exploring Efficient 3D Gaussian Splatting with Mixture of Gaussians via Dynamic Routing",
+      "authors": "Bainian Liu, Haomin Li, Fangxin Liu, Bowen Zhu et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16948v1",
+      "summary": "3D Gaussian Splatting (3DGS) enables real-time novel view synthesis with high visual quality, but its large number of Gaussians leads to substantial GPU memory consumption and rendering cost. Existing pruning methods typically produce a static set of Gaussians, despite the fact t"
+    },
+    {
+      "topic": "Gaussian splatting & neural fields",
+      "source": "arXiv",
+      "title": "SculptGS: Sculpting Gaussian Scene Edits into Refined Meshes",
+      "authors": "Bingzhi Fan, Wei Jing, Yaoteng Zhang, Zhitong Xiong et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16913v1",
+      "summary": "3D scene editing enables users to modify existing 3D content through instructions, providing a convenient way to create 3D assets. Reconstructing edited scenes into refined meshes can further enhance visual realism in game asset creation and shape fidelity in 3D printing. However"
+    },
+    {
+      "topic": "Gaussian splatting & neural fields",
+      "source": "arXiv",
+      "title": "Lifting 2D Stylizers to 3D: Plug-and-Play Style Transfer for Gaussian Splatting",
+      "authors": "Peiqi Wang, Yanjia Li, Ruizeng Li, Youcheng Cai et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16687v1",
+      "summary": "We present StyleLift3D, a plug-and-play feed-forward framework for transferring expressive 2D stylization to existing 3D Gaussian Splatting scenes. Existing methods typically require per-scene optimization or reconstruct a new stylized representation, while independently stylized"
+    },
+    {
+      "topic": "Gaussian splatting & neural fields",
+      "source": "arXiv",
+      "title": "Splat2View: Learning Viewpoint Utility Fields for 3D Gaussian Splatting",
+      "authors": "Kyumin Kim, Dohae Lee, Hanul Baek, Minseok Lee et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16209v1",
+      "summary": "We propose Splat2View, which models viewpoint utility in a reconstructed 3D Gaussian Splatting (3DGS) scene as a continuous Viewpoint Utility Field (VUF). VUF combines view-dependent rendering reliability and object representativeness, extending 3DGS into a viewability-aware repr"
+    },
+    {
+      "topic": "Gaussian splatting & neural fields",
+      "source": "arXiv",
+      "title": "UDH: Uncertainty-driven Depth Hypotheses for Sparse-View Gaussian Splatting",
+      "authors": "Harish N Sathishchandra, Liyan Chen, Philippos Mordohai",
+      "date": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.15805v1",
+      "summary": "Reconstructing accurate geometry with Gaussian Splatting from sparse views remains challenging: limited multi-view supervision allows floaters and misplaced Gaussians to explain the training images, trapping photometric loss in local minima. We introduce UDH, Uncertainty-driven D"
+    },
+    {
+      "topic": "Gaussian splatting & neural fields",
+      "source": "arXiv",
+      "title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
+      "authors": "Melis Ocal, Alexander Timans, Putri A. van der Linden, Christian A. Naesseth et al.",
+      "date": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.15426v1",
+      "summary": "3D reconstruction from images is a fundamentally ambiguous task. Ground-truth 3D representations are rarely available, and reconstructions are vulnerable to errors and uncertainties arising from multiple sources, including sparse views, occlusions, and optimization effects. Exist"
+    },
+    {
+      "topic": "Visual odometry & pose",
+      "source": "arXiv",
+      "title": "Scenic: Real-Time Open-Set 3D Scene Graphs from Overhead UAVs",
+      "authors": "Jason Hughes, Fernando Cladera, Shenbagaraj Kannapiran, Zachary Ravichandran et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16950v1",
+      "summary": "Scene graphs provide an efficient and expressive representation for robot task planning and navigation in large-scale field deployments. By embedding both semantics and traversability information, effective scene graphs enable robots to perform a variety of downstream tasks. In p"
+    },
+    {
+      "topic": "Visual odometry & pose",
+      "source": "arXiv",
+      "title": "Atosek: Visual-Inertial Tracking of Anonymous LED Constellations with Sub-Centimeter Accuracy",
+      "authors": "Nikita Karpuks, Mateo de Mayo, Daniel Cremers",
+      "date": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.15245v1",
+      "summary": "Sub-centimeter device tracking enables precise spatial input for extended reality (XR), robotics, and other applications. Tracking constellations of active LEDs with head-mounted cameras offers a low-cost solution, but establishing correspondences between anonymous LED observatio"
+    },
+    {
+      "topic": "Visual odometry & pose",
+      "source": "arXiv",
+      "title": "SEAL: A Single-Event Architecture for In-Sensor Visual Localization",
+      "authors": "Ryan Hou, Thomas Twomey, Vasileios Milionis, Evangelos Dikopoulos et al.",
+      "date": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.14425v1",
+      "summary": "Image sensors have low costs and broad applications, but the large data volume they generate can result in significant energy and latency overheads during data transfer, storage, and processing. This paper explores how shifting from traditional binary encoding to delay-based code"
+    },
+    {
+      "topic": "Visual odometry & pose",
+      "source": "arXiv",
+      "title": "PokeVIO: 1-bit Deep Patch-based Fully Differentiable Visual-Inertial Odometry",
+      "authors": "Kaijie Yin, Yuantai Zhang, Xingxing Zuo",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.12970v1",
+      "summary": "Learning-based visual-inertial odometry (VIO) achieves high accuracy, but its neural visual front-end is costly for resource-constrained platforms. Binary neural networks can reduce this cost with 1-bit weights, activations, and bitwise operations. However, naive binarization los"
+    },
+    {
+      "topic": "Visual odometry & pose",
+      "source": "arXiv",
+      "title": "One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens",
+      "authors": "Luca Di Giammarino, Emanuele Giacomini",
+      "date": "2026-12-07",
+      "url": "https://arxiv.org/abs/2612.12068v1",
+      "summary": "Visual-inertial odometry requires the camera intrinsics and the extrinsics to an inertial measurement unit (IMU), which are often unknown or outdated. Learned odometry usually assumes a calibrated pinhole camera, and classical systems need initial values for both. We present One-"
+    },
+    {
+      "topic": "Visual odometry & pose",
+      "source": "arXiv",
+      "title": "LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization",
+      "authors": "Bo Dong, Xu Chang",
+      "date": "2026-12-05",
+      "url": "https://arxiv.org/abs/2612.08793v1",
+      "summary": "We propose a synergistic lidar-visual-inertial state estimation system, LIVIO, which achieves high-accuracy and robust localization results. LIVIO is composed of two sub-systems: a lidar-inertial system (LIS) based on Iterated Error-State Kalman Filter and a visual-inertial syste"
+    },
+    {
+      "topic": "Visual odometry & pose",
+      "source": "arXiv",
+      "title": "OmniSVIn: Omnidirectional Underwater Visual-Inertial SLAM",
+      "authors": "Jinyuan Guo, Ioannis Rekleitis",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.06509v1",
+      "summary": "Underwater visual--inertial SLAM (VI-SLAM) is challenged by low visibility, turbidity, color distortion, dynamic illumination, and insufficient texture. We present OmniSVIn, to our knowledge the first fully omnidirectional underwater VI-SLAM system. It processes raw images from a"
+    },
+    {
+      "topic": "Visual odometry & pose",
+      "source": "arXiv",
+      "title": "CoKIO: Command-Conditioned Kinematic-Inertial Odometry with Visual Fusion for Quadruped Robots",
+      "authors": "Yang Ren, Nianjin Ye, Haipeng Li, Bo Yang et al.",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.04854v1",
+      "summary": "Reliable odometry for quadruped robots remains challenging under unreliable contact and degraded visual observations. Motion commands provide useful priors, while the actual motion of the robot would differ from its intended motion. The key challenge is to exploit these priors wh"
+    },
+    {
+      "topic": "Edge AI",
+      "source": "arXiv",
+      "title": "UMT-DD: Reliability-Guided Heterogeneous Teacher Distillation for Nighttime Monocular Depth Estimation",
+      "authors": "Mohan Zhang, Xuetai Wang, Jiayan Jiang, Ming Fang et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16974v1",
+      "summary": "Purpose: Nighttime monocular depth estimation is affected by weak texture, glare, reflections, and errors in teacher-generated supervision. Methods: We present UMT-DD, a framework that combines heterogeneous teacher distillation, early-feature illumination adaptation, and trainin"
+    },
+    {
+      "topic": "Edge AI",
+      "source": "arXiv",
+      "title": "Spatially-Aware Contrastive Representation Learning for Robust LVLM-Based Image Geolocation",
+      "authors": "Chun Liu, Hao Wei, Zhengxiang Huo, Gaoshuang Huang et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16780v1",
+      "summary": "Image geolocation infers an image's geographic location via visual and semantic scene cues. Recent large vision-language model (LVLM) advances have enabled generative geolocation through multimodal understanding and textual reasoning. However, existing LVLM-based methods only opt"
+    },
+    {
+      "topic": "Edge AI",
+      "source": "arXiv",
+      "title": "Activity Recognition Using Multimodal Data and Artificial Intelligence: Application to the Detection of the Impact Moment in Human Falls",
+      "authors": "Tresor Y. Koffi",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16417v1",
+      "summary": "Global demographic aging is accompanied by a significant increase in falls among elderly people, the second leading cause of accidental death in this population. This thesis proposes innovative approaches for precise detection of the impact moment during falls, focusing on identi"
+    },
+    {
+      "topic": "Edge AI",
+      "source": "arXiv",
+      "title": "ADAPT: Aggregate, Defer, and Align for Reliable Phenotype Screening under Treatment and Experiment Shift",
+      "authors": "Junsu Lim, Kyeonghun Kim, Jieun Lee, Sewon Park et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16337v1",
+      "summary": "Screening unseen treatments by cell morphology requires deciding not only which response group a sample belongs to, but also whether the prediction can be trusted and how many images are worth acquiring. We treat this as a policy that accepts a prediction, averages more replicate"
+    },
+    {
+      "topic": "Edge AI",
+      "source": "arXiv",
+      "title": "IRSTD-Agent: From Visual Perception to Interactive Cognition of Infrared Small Targets",
+      "authors": "Yimin Fu, Songbo Wang, Baicheng Pan, Shangke Ouyang et al.",
+      "date": "2026-12-10",
+      "url": "https://arxiv.org/abs/2612.16212v1",
+      "summary": "Infrared small target detection (IRSTD) aims to accurately identify targets embedded in complex backgrounds from infrared images. However, existing IRSTD methods typically remain confined to perceiving target locations and morphology from visual inputs, with limited capability fo"
+    },
+    {
+      "topic": "Edge AI",
+      "source": "arXiv",
+      "title": "Decoupling Seeking from Reasoning for Streaming Video Understanding",
+      "authors": "Yupei Guo, Zongshang Pang, Mayu Otani, Junhao Chen et al.",
+      "date": "2026-12-09",
+      "url": "https://arxiv.org/abs/2612.14518v1",
+      "summary": "A streaming video assistant must answer questions about the past (reactive queries) and respond when a certain event occurs (proactive queries), under a limited inference budget. Both types of queries share the same intermediate goal of spotting relevant evidence in the video str"
+    },
+    {
+      "topic": "Edge AI",
+      "source": "arXiv",
+      "title": "One Perturbation Is All You Need: Universal Test-Time Defense for CLIP via Prototype-Guided Bidirectional Optimization",
+      "authors": "Zekun Li, Ziqi Zhou, Yuhang Zhou, Li Zheng et al.",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.13157v1",
+      "summary": "Vision-language models (VLMs) are vulnerable to adversarial attacks, highlighting the need for effective defense mechanisms. Recently, test-time defenses have gained attention for protecting deployed models without retraining. However, existing test-time defense methods primarily"
+    },
+    {
+      "topic": "Edge AI",
+      "source": "arXiv",
+      "title": "SDVIFusion: Visible-Only Infrared-Visible Image Fusion for Scalable Downstream Tasks",
+      "authors": "Meng Ma, Yafei Zhang, Huafeng Li, Wen Wang et al.",
+      "date": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.12813v1",
+      "summary": "Infrared-visible image fusion is crucial for various visual perception tasks. However, in real-world scenarios, the infrared modality is often missing or unstable due to sensor cost, device limitations. Existing missing-infrared fusion methods usually suffer from distorted fusion"
+    },
+    {
+      "topic": "Nature Machine Intelligence",
+      "source": "Nature",
+      "title": "Lessons in foundation models",
+      "authors": "",
+      "date": "2026-12-09",
+      "url": "https://www.nature.com/articles/s42256-026-01358-x",
+      "summary": ""
+    },
+    {
+      "topic": "Nature Machine Intelligence",
+      "source": "Nature",
+      "title": "Six open questions in machine-learned interatomic potential foundation models",
+      "authors": "Isabel Creed",
+      "date": "2026-12-09",
+      "url": "https://www.nature.com/articles/s42256-026-01324-7",
+      "summary": ""
+    },
+    {
+      "topic": "Nature Machine Intelligence",
+      "source": "Nature",
+      "title": "What makes a good research-oriented large language model?",
+      "authors": "Haoling Zhang",
+      "date": "2026-12-07",
+      "url": "https://www.nature.com/articles/s42256-026-01354-1",
+      "summary": ""
+    },
+    {
+      "topic": "Nature Machine Intelligence",
+      "source": "Nature",
+      "title": "Enhancing non-local interaction modelling for ab initio biomolecular calculations and simulations with ViSNet-PIMA",
+      "authors": "Taoyong Cui",
+      "date": "2026-12-07",
+      "url": "https://www.nature.com/articles/s42256-026-01367-w",
+      "summary": ""
+    },
+    {
+      "topic": "Nature Machine Intelligence",
+      "source": "Nature",
+      "title": "Simple three-dimensional pose features support human and machine social scene understanding",
+      "authors": "Wenshuo Qin",
+      "date": "2026-12-07",
+      "url": "https://www.nature.com/articles/s42256-026-01347-0",
+      "summary": ""
+    },
+    {
+      "topic": "Nature Machine Intelligence",
+      "source": "Nature",
+      "title": "Multimodal large language models converge towards the human-like geometry of abstract emotion",
+      "authors": "Changde Du",
+      "date": "2026-12-04",
+      "url": "https://www.nature.com/articles/s42256-026-01338-1",
+      "summary": ""
+    }
+  ]
+}

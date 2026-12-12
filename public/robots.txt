@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timboyuen.com/sitemap-index.xml

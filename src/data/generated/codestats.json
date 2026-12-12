@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-11T00:00:00.000Z",
+  "sample": true,
+  "repos": [
+    { "name": "slam-edge-bench", "private": true, "url": null, "description": "Sample repo", "primary": "C++", "languages": { "C++": 820000, "Python": 210000, "CMake": 12000 }, "contributors": 2, "linesAdded": 48200, "linesNet": 31400, "mineAdded": 41000, "myCommits": 312, "pushed": "2026-12-08" },
+    { "name": "iot-module-bsp", "private": true, "url": null, "description": "Sample repo", "primary": "C", "languages": { "C": 640000, "Shell": 30000, "Makefile": 9000 }, "contributors": 4, "linesAdded": 36100, "linesNet": 22900, "mineAdded": 20500, "myCommits": 188, "pushed": "2026-11-20" },
+    { "name": "mixcast-capture-tools", "private": true, "url": null, "description": "Sample repo", "primary": "C#", "languages": { "C#": 410000, "HLSL": 22000 }, "contributors": 1, "linesAdded": 15800, "linesNet": 11200, "mineAdded": 15800, "myCommits": 96, "pushed": "2025-03-02" }
+  ],
+  "languages": { "C++": 820000, "C": 640000, "C#": 410000, "Python": 210000, "Shell": 30000, "HLSL": 22000, "CMake": 12000, "Makefile": 9000 }
+}

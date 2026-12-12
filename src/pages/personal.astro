@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Sheet from '../layouts/Sheet.astro';
+import NoteList from '../components/NoteList.astro';
+import { socials } from '../data/profile';
+import { now, music, workbench, hobbies } from '../data/personal';
+
+// Gallery: every image dropped into src/assets/gallery/ appears here, resized automatically.
+// Caption = file name (e.g. "tokyo-nextech-2026.jpg" -> "tokyo nextech 2026").
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const photos = Object.entries(files).sort(([a], [b]) => b.localeCompare(a)).map(([p, m]) => ({
+  src: m.default,
+  caption: p.split('/').pop()!.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' '),
+}));
+const groups = { work: 'Work', social: 'Social', music: 'Music' } as const;
+const isTodo = (s: string) => s.includes('TODO');
+---
+<Sheet title="Personal" description="Music, photos, what I'm doing now, my workbench and where to find me.">
+  <div class="band"><b>TY-2026</b><span>Section 5 · Application notes: personal</span></div>
+  <h1>Personal</h1>
+  <p class="sub">Music, photos, my bench, and what I'm up to outside work.</p>
+
+  <div class="cols even">
+    <div>
+      <h2 class="sec"><span class="n">5.1</span>Now<span class="cap" style="margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400">Updated {now.updated}</span></h2>
+      <ul class="feat">{now.items.map((i) => <li class={isTodo(i) ? 'todo' : ''}>{i}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="sec"><span class="n">5.2</span>Music</h2>
+      <p class={isTodo(music.intro) ? 'todo' : ''}>{music.intro}</p>
+      {music.releases.length === 0 ? <p class="cap">First releases coming. Links will appear here and in Notices.</p> : (
+        <table><tbody>{music.releases.map((r) => <tr><td class="num">{r.date}</td><td>{r.link ? <a href={r.link}>{r.title}</a> : r.title}{r.note && <><br /><span class="cap">{r.note}</span></>}</td></tr>)}</tbody></table>
+      )}
+      {music.releases.filter((r) => r.embed).map((r) => <iframe class="embed" src={r.embed} title={r.title} loading="lazy" allow="encrypted-media"></iframe>)}
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="n">5.3</span>Photo collection</h2>
+  {photos.length === 0 ? (
+    <p class="cap">No photos yet. Drop images into <span class="mono">src/assets/gallery/</span> and they appear here, resized automatically.</p>
+  ) : (
+    <div class="gallery">
+      {photos.map((p) => (
+        <figure>
+          <a href={p.src.src} target="_blank"><Image src={p.src} alt={p.caption} widths={[360, 720]} sizes="(max-width: 640px) 100vw, 360px" /></a>
+          <figcaption class="cap">{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+
+  <div class="cols even">
+    <div>
+      <h2 class="sec"><span class="n">5.4</span>Workbench</h2>
+      <table><tbody>{workbench.map((w) => <tr><td style="white-space:nowrap"><strong>{w.group}</strong></td><td class={w.items.some(isTodo) ? 'todo' : ''}>{w.items.join(' · ')}</td></tr>)}</tbody></table>
+    </div>
+    <div>
+      <h2 class="sec"><span class="n">5.5</span>Interests</h2>
+      <table><tbody>{hobbies.map((h) => <tr><td style="white-space:nowrap"><strong>{h.title}</strong></td><td class={isTodo(h.text) ? 'todo' : ''}>{h.text}</td></tr>)}</tbody></table>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="n">5.6</span>Where to find me</h2>
+  <table>
+    <tbody>
+      {Object.entries(groups).map(([g, label]) => {
+        const list = socials.filter((s) => s.group === g);
+        return <tr><td style="white-space:nowrap;width:1%"><strong>{label}</strong></td><td>{list.map((s, i) => <>{i > 0 && ' · '}{s.url ? <a href={s.url} rel="me noopener" target="_blank">{s.label}</a> : <span class="cap">{s.label} (soon)</span>}</>)}</td></tr>;
+      })}
+    </tbody>
+  </table>
+
+  <h2 class="sec"><span class="n">5.7</span>Personal notices</h2>
+  <NoteList area="personal" />
+</Sheet>
+
+<style>
+  .gallery { columns: 3 260px; column-gap: 14px; }
+  .gallery figure { break-inside: avoid; margin: 0 0 14px; }
+  .gallery img { width: 100%; border: 1px solid var(--hair); }
+  .gallery a:hover img { border-color: var(--ink); }
+  .gallery figcaption { margin-top: 4px; }
+  .embed { width: 100%; height: 166px; border: 0; margin-top: 10px; }
+</style>

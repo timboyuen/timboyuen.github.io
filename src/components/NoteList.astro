@@ -1,0 +1,37 @@
+---
+// "Notices" list: your news, events, opinions. Every row links to its own note page.
+import { getCollection } from 'astro:content';
+interface Props { area?: string; limit?: number; empty?: string }
+const { area, limit, empty = 'No notices yet.' } = Astro.props;
+const notes = (await getCollection('notes', (n) => !n.data.draft && (!area || n.data.area === area)))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, limit ?? 999);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const kindLabel = { event: 'Event', opinion: 'Opinion', update: 'Update', release: 'Release' } as const;
+---
+{notes.length === 0 ? <p class="cap">{empty}</p> : (
+  <div class="table-wrap">
+    <table class="notes">
+      <thead><tr><th class="d">Date</th><th>Type</th><th>Notice</th></tr></thead>
+      <tbody>
+        {notes.map((n) => (
+          <tr>
+            <td class="num d">{fmt(n.data.date)}</td>
+            <td><span class={`kind ${n.data.kind}`}>{kindLabel[n.data.kind]}</span></td>
+            <td><a href={`/notes/${n.id}/`}><strong>{n.data.title}</strong></a><br /><span class="s">{n.data.summary}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style>
+  .notes td.d { white-space: nowrap; width: 1%; }
+  .notes td:nth-child(2) { width: 1%; white-space: nowrap; }
+  .notes a { text-decoration: none; }
+  .notes a:hover strong { text-decoration: underline; }
+  .s { color: var(--ink-2); font-size: 14px; }
+  .kind { font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .kind.opinion { color: var(--red-ink); }
+</style>
