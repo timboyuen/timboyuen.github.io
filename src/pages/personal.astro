@@ -1,17 +1,12 @@
 ---
-import { Image } from 'astro:assets';
 import Sheet from '../layouts/Sheet.astro';
 import NoteList from '../components/NoteList.astro';
 import { socials } from '../data/profile';
 import { now, music, workbench, hobbies } from '../data/personal';
 
-// Gallery: every image dropped into src/assets/gallery/ appears here, resized automatically.
-// Caption = file name (e.g. "tokyo-nextech-2026.jpg" -> "tokyo nextech 2026").
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,jpeg,png,webp,avif}', { eager: true });
-const photos = Object.entries(files).sort(([a], [b]) => b.localeCompare(a)).map(([p, m]) => ({
-  src: m.default,
-  caption: p.split('/').pop()!.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' '),
-}));
+import { listImages } from '../lib/images';
+// Gallery: every image in public/images/gallery/ (GIFs included), newest file name first. Caption = file name.
+const photos = listImages('gallery', 'desc');
 const groups = { work: 'Work', social: 'Social', music: 'Music' } as const;
 const isTodo = (s: string) => s.includes('TODO');
 ---
@@ -37,12 +32,12 @@ const isTodo = (s: string) => s.includes('TODO');
 
   <h2 class="sec"><span class="n">5.3</span>Photo collection</h2>
   {photos.length === 0 ? (
-    <p class="cap">No photos yet. Drop images into <span class="mono">src/assets/gallery/</span> and they appear here, resized automatically.</p>
+    <p class="cap">No photos yet. Drop images or GIFs into <span class="mono">public/images/gallery/</span> and they appear here.</p>
   ) : (
     <div class="gallery">
       {photos.map((p) => (
         <figure>
-          <a href={p.src.src} target="_blank"><Image src={p.src} alt={p.caption} widths={[360, 720]} sizes="(max-width: 640px) 100vw, 360px" /></a>
+          <a href={p.src} target="_blank"><img src={p.src} alt={p.caption} loading="lazy" decoding="async" /></a>
           <figcaption class="cap">{p.caption}</figcaption>
         </figure>
       ))}

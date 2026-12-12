@@ -7,11 +7,14 @@ import { features, applications, experience } from '../data/business';
 import { library } from '../data/library';
 import digest from '../data/generated/digest.json';
 import stats from '../data/generated/codestats.json';
+import { listImages } from '../lib/images';
 
 const papersTracked = library.length;
 const repoCount = stats.repos.length;
 const latest = digest.items.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
 const firstYear = 2003;
+// Photo strip beside the headshot: first 6 images in public/images/hero/
+const hero = listImages('hero').slice(0, 6);
 ---
 <Sheet>
   <div class="band"><b>{profile.partNumber}</b><span>Rev. {profile.revision} · Status: Active, open to engagements</span></div>
@@ -21,7 +24,16 @@ const firstYear = 2003;
       <p class="spec">{profile.specialty}</p>
       <p class="sub">{profile.name} · {profile.location} · {profile.oneLine}</p>
     </div>
-    <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="132" height="132" />
+    <figure class="photos">
+      <img class="main" src={profile.photo} alt={`Portrait of ${profile.name}`} width="176" height="176" />
+      {hero.length > 0 && (
+        <div class="strip">
+          {hero.map((p) => (
+            <a href={p.src} target="_blank" title={p.caption}><img src={p.src} alt={p.caption} loading="lazy" width="56" height="56" /></a>
+          ))}
+        </div>
+      )}
+    </figure>
   </div>
 
   <div class="cols">
@@ -75,6 +87,16 @@ const firstYear = 2003;
 <style>
   .spec { font: 600 clamp(17px, 2vw, 21px)/1.3 var(--sans); font-variation-settings: "wdth" 85; color: var(--red-ink); margin: 0 0 10px; }
   .cover { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-  .cover img { width: 132px; height: 132px; object-fit: cover; filter: grayscale(1) contrast(1.05); border: 1px solid var(--ink); margin-bottom: 28px; flex: none; }
-  @media (max-width: 640px) { .cover { flex-direction: column-reverse; align-items: flex-start; } .cover img { width: 96px; height: 96px; margin: 20px 0 0; } }
+  .photos { margin: 16px 0 28px; flex: none; display: flex; gap: 8px; align-items: flex-end; }
+  .photos img { object-fit: cover; border: 1px solid var(--ink); display: block; background: var(--tint); }
+  .photos .main { width: 176px; height: 176px; }
+  .strip { display: grid; grid-template-columns: repeat(2, 56px); gap: 4px; }
+  .strip a:hover img, .strip a:focus-visible img { outline: 2px solid var(--red); outline-offset: 1px; }
+  .strip img { width: 56px; height: 56px; }
+  @media (max-width: 640px) {
+    .cover { flex-direction: column-reverse; align-items: flex-start; }
+    .photos { margin: 20px 0 0; }
+    .photos .main { width: 120px; height: 120px; }
+    .strip { grid-template-columns: repeat(3, 38px); } .strip img { width: 38px; height: 38px; }
+  }
 </style>

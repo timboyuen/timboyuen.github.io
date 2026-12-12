@@ -15,7 +15,7 @@ export const profile = {
     jobs: 'jobs@timboyuen.com',
     research: 'research@timboyuen.com',
   },
-  photo: '/headshot.png',
+  photo: '/images/headshot.png',
   careerLocEstimate: '~250k',
   careerLocNote: 'Self-estimated lines of production C/C++/C# across my career (employer code is not public).',
 };
