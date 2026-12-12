@@ -8,8 +8,13 @@ export const profile = {
   specialty: 'IoT · VR · Camera · Audio · Edge AI · Qualcomm stack',
   oneLine: 'From Qualcomm silicon to SLAM research. Engineer, researcher, founder-in-progress, musician.',
   location: 'Vancouver, BC, Canada',
-  // TODO: switch to me@timboyuen.com once Cloudflare Email Routing is set up.
-  email: 'timboyuen123@gmail.com',
+  // Public addresses only (Cloudflare Email Routing forwards them). Never put a personal inbox here.
+  email: {
+    general: 'timbo@timboyuen.com',
+    business: 'business@timboyuen.com',
+    jobs: 'jobs@timboyuen.com',
+    research: 'research@timboyuen.com',
+  },
   photo: '/headshot.png',
   careerLocEstimate: '~250k',
   careerLocNote: 'Self-estimated lines of production C/C++/C# across my career (employer code is not public).',

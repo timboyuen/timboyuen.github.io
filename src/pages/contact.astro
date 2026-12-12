@@ -13,9 +13,9 @@ const gh = socials.find((s) => s.label === 'GitHub')!;
   <table>
     <thead><tr><th>Orderable part</th><th>Best for</th><th>Channel</th></tr></thead>
     <tbody>
-      <tr><td><strong>TY-2026-ENG</strong></td><td>Contract engineering: embedded Linux, IoT modules, video/CV pipelines</td><td><a href={`mailto:${profile.email}?subject=Engagement%20enquiry`}>Email</a></td></tr>
-      <tr><td><strong>TY-2026-HIRE</strong></td><td>Full-time roles and recruiting</td><td><a href={li.url} target="_blank" rel="noopener">LinkedIn</a> or <a href={`mailto:${profile.email}?subject=Role`}>email</a></td></tr>
-      <tr><td><strong>TY-2026-RES</strong></td><td>Research collaboration, paper discussion, reviews</td><td><a href={`mailto:${profile.email}?subject=Research`}>Email</a></td></tr>
+      <tr><td><strong>TY-2026-ENG</strong></td><td>Contract engineering: embedded Linux, IoT modules, video/CV pipelines</td><td><a href={`mailto:${profile.email.business}`}>{profile.email.business}</a></td></tr>
+      <tr><td><strong>TY-2026-HIRE</strong></td><td>Full-time roles and recruiting</td><td><a href={`mailto:${profile.email.jobs}`}>{profile.email.jobs}</a> or <a href={li.url} target="_blank" rel="noopener">LinkedIn</a></td></tr>
+      <tr><td><strong>TY-2026-RES</strong></td><td>Research collaboration, paper discussion, reviews</td><td><a href={`mailto:${profile.email.research}`}>{profile.email.research}</a></td></tr>
       <tr><td><strong>TY-2026-OSS</strong></td><td>Code and open source</td><td><a href={gh.url} target="_blank" rel="noopener">GitHub</a></td></tr>
     </tbody>
   </table>
@@ -23,7 +23,7 @@ const gh = socials.find((s) => s.label === 'GitHub')!;
   <h2 class="sec"><span class="n">7.2</span>Direct</h2>
   <table>
     <tbody>
-      <tr><td style="width:1%;white-space:nowrap"><strong>Email</strong></td><td class="mono"><a href={`mailto:${profile.email}`}>{profile.email}</a></td></tr>
+      <tr><td style="width:1%;white-space:nowrap"><strong>Email</strong></td><td class="mono"><a href={`mailto:${profile.email.general}`}>{profile.email.general}</a></td></tr>
       <tr><td><strong>Location</strong></td><td>{profile.location} · Remote-friendly</td></tr>
     </tbody>
   </table>
