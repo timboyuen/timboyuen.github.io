@@ -2,6 +2,9 @@
 import Sheet from '../layouts/Sheet.astro';
 import NoteList from '../components/NoteList.astro';
 import { intro, causes } from '../data/philanthropy';
+import Media from '../components/Media.astro';
+import { pick } from '../data/media';
+const withMedia = causes.filter((c) => pick(c.media).length > 0);
 const isTodo = (s: string) => s.includes('TODO');
 ---
 <Sheet title="Philanthropy" description="Causes and communities Timbo Yuen supports.">
@@ -20,6 +23,22 @@ const isTodo = (s: string) => s.includes('TODO');
   </table>
   <p class="cap">Listing an organization describes my personal involvement only; it is not an endorsement by that organization.</p>
 
+  {withMedia.map((c) => (
+    <>
+      <h3 class="fig-h">Figure: {c.org}</h3>
+      <div class="figs">{pick(c.media).map((m) => <figure><Media item={m} /><figcaption class="cap">{m.caption}</figcaption></figure>)}</div>
+    </>
+  ))}
+
   <h2 class="sec"><span class="n">6.2</span>Philanthropy notices</h2>
   <NoteList area="philanthropy" empty="No philanthropy notes yet." />
 </Sheet>
+
+<style>
+  .fig-h { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 26px 0 10px; }
+  .figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .figs figure { margin: 0; }
+  .figs :global(img), .figs :global(video) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--hair); }
+  .figs :global(.media:hover) :global(img) { border-color: var(--ink); }
+  .figs figcaption { margin-top: 4px; }
+</style>

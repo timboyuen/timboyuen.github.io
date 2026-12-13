@@ -10,6 +10,8 @@ export type Role = {
   summary?: string;
   points: string[];
   tags?: string[];
+  /** Clips/photos shown under the role: ids from src/data/media.ts */
+  media?: string[];
 };
 
 export const experience: Role[] = [
@@ -67,6 +69,7 @@ export const experience: Role[] = [
       'Wrote test harnesses measuring error and timing per method, catching third-party and in-house bugs and steering development direction.',
     ],
     tags: ['C#', 'Unity', 'OpenCV', 'Computer Vision'],
+    media: ['tiltfive/battle-map-studio-finger-tracking', 'tiltfive/sporttotal-soccer', 'tiltfive/tilt-five-3d-terrain'],
   },
   {
     title: 'Computer Vision Engineer & Product Designer',
@@ -89,6 +92,7 @@ export const experience: Role[] = [
       'Worked with the CTO on product technology strategy.',
     ],
     tags: ['C/C++', 'FFmpeg', 'SSE', 'GPU', 'Unity', 'Unreal'],
+    media: ['mixcast/mixcast-highlights'],
   },
   {
     title: 'Junior Software Development Engineer',

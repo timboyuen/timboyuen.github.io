@@ -7,14 +7,15 @@ import { features, applications, experience } from '../data/business';
 import { library } from '../data/library';
 import digest from '../data/generated/digest.json';
 import stats from '../data/generated/codestats.json';
-import { listImages } from '../lib/images';
+import Media from '../components/Media.astro';
+import { pick, heroIds } from '../data/media';
 
 const papersTracked = library.length;
 const repoCount = stats.repos.length;
 const latest = digest.items.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
 const firstYear = 2003;
-// Photo strip beside the headshot: first 6 images in public/images/hero/
-const hero = listImages('hero').slice(0, 6);
+// Tiles beside the headshot: heroIds in src/data/media.ts (first 6 that exist)
+const hero = pick(heroIds).slice(0, 6);
 ---
 <Sheet>
   <div class="band"><b>{profile.partNumber}</b><span>Rev. {profile.revision} · Status: Active, open to engagements</span></div>
@@ -28,9 +29,7 @@ const hero = listImages('hero').slice(0, 6);
       <img class="main" src={profile.photo} alt={`Portrait of ${profile.name}`} width="176" height="176" />
       {hero.length > 0 && (
         <div class="strip">
-          {hero.map((p) => (
-            <a href={p.src} target="_blank" title={p.caption}><img src={p.src} alt={p.caption} loading="lazy" width="56" height="56" /></a>
-          ))}
+          {hero.map((m) => <Media item={m} thumb />)}
         </div>
       )}
     </figure>
@@ -90,13 +89,16 @@ const hero = listImages('hero').slice(0, 6);
   .photos { margin: 16px 0 28px; flex: none; display: flex; gap: 8px; align-items: flex-end; }
   .photos img { object-fit: cover; border: 1px solid var(--ink); display: block; background: var(--tint); }
   .photos .main { width: 176px; height: 176px; }
-  .strip { display: grid; grid-template-columns: repeat(2, 56px); gap: 4px; }
-  .strip a:hover img, .strip a:focus-visible img { outline: 2px solid var(--red); outline-offset: 1px; }
-  .strip img { width: 56px; height: 56px; }
+  .strip { display: grid; grid-template-columns: repeat(3, 84px); gap: 4px; }
+  .strip :global(.media) { display: block; }
+  .strip :global(img), .strip :global(video) { width: 84px; height: 84px; object-fit: cover; display: block; border: 1px solid var(--ink); }
+  .strip :global(.media:hover) :global(img), .strip :global(.media:hover) :global(video),
+  .strip :global(.media:focus-visible) :global(img), .strip :global(.media:focus-visible) :global(video) { outline: 2px solid var(--red); outline-offset: 1px; }
   @media (max-width: 640px) {
     .cover { flex-direction: column-reverse; align-items: flex-start; }
     .photos { margin: 20px 0 0; }
     .photos .main { width: 120px; height: 120px; }
-    .strip { grid-template-columns: repeat(3, 38px); } .strip img { width: 38px; height: 38px; }
+    .strip { grid-template-columns: repeat(3, 58px); } .strip :global(img), .strip :global(video) { width: 58px; height: 58px; }
+    .photos { flex-wrap: wrap; }
   }
 </style>

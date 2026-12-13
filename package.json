@@ -4,9 +4,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/optimize-media.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/optimize-media.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "media": "node scripts/optimize-media.mjs",
     "note": "node scripts/new-note.mjs",
     "linkedin": "node scripts/linkedin.mjs",
     "digest": "node scripts/fetch-digest.mjs",

@@ -4,9 +4,10 @@ import NoteList from '../components/NoteList.astro';
 import { socials } from '../data/profile';
 import { now, music, workbench, hobbies } from '../data/personal';
 
-import { listImages } from '../lib/images';
-// Gallery: every image in public/images/gallery/ (GIFs included), newest file name first. Caption = file name.
-const photos = listImages('gallery', 'desc');
+import Media from '../components/Media.astro';
+import { allMedia, albums } from '../data/media';
+// Photo collection: everything in media/, grouped by album folder. Captions live in src/data/media.ts.
+const byAlbum = Object.entries(Object.groupBy(allMedia(), (m) => m.album));
 const groups = { work: 'Work', social: 'Social', music: 'Music' } as const;
 const isTodo = (s: string) => s.includes('TODO');
 ---
@@ -31,18 +32,16 @@ const isTodo = (s: string) => s.includes('TODO');
   </div>
 
   <h2 class="sec"><span class="n">5.3</span>Photo collection</h2>
-  {photos.length === 0 ? (
-    <p class="cap">No photos yet. Drop images or GIFs into <span class="mono">public/images/gallery/</span> and they appear here.</p>
-  ) : (
-    <div class="gallery">
-      {photos.map((p) => (
-        <figure>
-          <a href={p.src} target="_blank"><img src={p.src} alt={p.caption} loading="lazy" decoding="async" /></a>
-          <figcaption class="cap">{p.caption}</figcaption>
-        </figure>
-      ))}
-    </div>
-  )}
+  {byAlbum.length === 0 ? (
+    <p class="cap">No photos yet. Drop images or GIFs into a folder under <span class="mono">media/</span> and they appear here.</p>
+  ) : byAlbum.map(([album, items]) => (
+    <>
+      <h3 class="album">{albums[album] ?? album.replace(/-/g, ' ')}<span class="cap">{items!.length}</span></h3>
+      <div class="gallery">
+        {items!.map((m) => <figure><Media item={m} /><figcaption class="cap">{m.caption}</figcaption></figure>)}
+      </div>
+    </>
+  ))}
 
   <div class="cols even">
     <div>
@@ -72,8 +71,10 @@ const isTodo = (s: string) => s.includes('TODO');
 <style>
   .gallery { columns: 3 260px; column-gap: 14px; }
   .gallery figure { break-inside: avoid; margin: 0 0 14px; }
-  .gallery img { width: 100%; border: 1px solid var(--hair); }
-  .gallery a:hover img { border-color: var(--ink); }
+  .album { display: flex; gap: 10px; align-items: baseline; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 22px 0 10px; }
+  .gallery :global(.media) { display: block; }
+  .gallery :global(img), .gallery :global(video) { width: 100%; height: auto; display: block; border: 1px solid var(--hair); }
+  .gallery :global(.media:hover) :global(img), .gallery :global(.media:hover) :global(video) { border-color: var(--ink); }
   .gallery figcaption { margin-top: 4px; }
   .embed { width: 100%; height: 166px; border: 0; margin-top: 10px; }
 </style>

@@ -11,7 +11,7 @@ My personal site, styled as a component datasheet. Built with Astro and hosted o
 | Get the LinkedIn version of a post | `npm run linkedin` (newest) or `npm run linkedin -- <file-name>` → copy `posts/linkedin/<file-name>.txt` |
 | Update my résumé | `src/data/business.ts` |
 | Add papers or books to the reading map | `src/data/library.ts` (`status`: read / toread / mine) |
-| Add photos / GIFs | `public/images/hero/` (beside the headshot on Overview) or `public/images/gallery/` (Personal page). See `public/images/README.md` |
+| Add photos / GIFs | drop originals into a folder under `media/` (shrunk automatically; GIFs become small looping videos), then set captions and placement in `src/data/media.ts`. See `media/README.md` |
 | Music, Now, workbench, hobbies | `src/data/personal.ts` |
 | Philanthropy | `src/data/philanthropy.ts` |
 | Name, pitch, socials, disclaimer | `src/data/profile.ts` |

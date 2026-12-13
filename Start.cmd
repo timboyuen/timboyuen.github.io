@@ -19,7 +19,7 @@ if not exist node_modules (
 
 echo.
 echo  Starting preview at http://localhost:4321  (Ctrl+C to stop)
-echo  Edit files in src\ or public\images\ and the page reloads by itself.
+echo  Edit files in src\ and the page reloads. New pictures in media\: restart this.
 echo.
 call npm run dev -- --open
 pause

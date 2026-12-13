@@ -4,3 +4,7 @@ dist/
 .DS_Store
 posts/
 .impeccable/config.local.json
+
+# Web-sized copies of media/ (made by scripts/optimize-media.mjs at build time)
+public/media/
+src/data/generated/media.json

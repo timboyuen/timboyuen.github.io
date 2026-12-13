@@ -65,5 +65,11 @@ const sec = section ?? nav.find((n) => current(n.href))?.sec ?? '';
         </div>
       </footer>
     </div>
+    <script>
+      // Respect "reduce motion": stop looping clips (they keep their still poster frame).
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); (v as HTMLVideoElement).pause(); });
+      }
+    </script>
   </body>
 </html>

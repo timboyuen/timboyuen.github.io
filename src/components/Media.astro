@@ -1,0 +1,14 @@
+---
+// One picture or looping clip. `thumb` uses the small version (tiles); click opens the full file.
+import type { MediaItem } from '../data/media';
+interface Props { item: MediaItem; thumb?: boolean; class?: string }
+const { item, thumb = false, class: cls = '' } = Astro.props;
+const still = thumb ? item.thumb : item.type === 'video' ? item.poster : item.src;
+---
+<a class={`media ${cls}`} href={item.src} target="_blank" title={item.caption}>
+  {item.type === 'video' ? (
+    <video src={item.src} poster={still} autoplay muted loop playsinline preload="metadata" aria-label={item.caption} width={item.width} height={item.height}></video>
+  ) : (
+    <img src={still} alt={item.caption} loading="lazy" decoding="async" width={item.width} height={item.height} />
+  )}
+</a>

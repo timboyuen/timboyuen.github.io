@@ -4,6 +4,8 @@ import Pinout from '../components/Pinout.astro';
 import NoteList from '../components/NoteList.astro';
 import { profile } from '../data/profile';
 import { experience, education, projects, skills, languages, pins } from '../data/business';
+import Media from '../components/Media.astro';
+import { pick } from '../data/media';
 const revs = experience.map((r, i) => ({ ...r, rev: String.fromCharCode(65 + experience.length - 1 - i) }));
 const isTodo = (s: string) => s.includes('TODO');
 ---
@@ -34,6 +36,9 @@ const isTodo = (s: string) => s.includes('TODO');
               {r.summary && <p class="cap" style="margin-bottom:4px">{r.summary}</p>}
               {r.points.length > 0 && <ul class="feat">{r.points.map((p) => <li class={isTodo(p) ? 'todo' : ''}>{p}</li>)}</ul>}
               {r.tags && <ul class="tags">{r.tags.map((t) => <li>{t}</li>)}</ul>}
+              {r.media && pick(r.media).length > 0 && (
+                <div class="clips">{pick(r.media).map((m) => <figure><Media item={m} /><figcaption class="cap">{m.caption}</figcaption></figure>)}</div>
+              )}
             </td>
           </tr>
         ))}
@@ -72,4 +77,9 @@ const isTodo = (s: string) => s.includes('TODO');
   .nowrap { white-space: nowrap; }
   .revs ul.feat { margin: 0; }
   .revs ul.feat li { margin-bottom: 3px; }
+  .clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; max-width: 640px; }
+  .clips figure { margin: 0; }
+  .clips :global(img), .clips :global(video) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--hair); }
+  .clips :global(.media:hover) :global(video), .clips :global(.media:hover) :global(img) { border-color: var(--ink); }
+  .clips figcaption { margin-top: 3px; line-height: 1.35; }
 </style>
